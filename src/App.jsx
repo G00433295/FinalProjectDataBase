@@ -1,30 +1,34 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navbar from "./components/NavBar";
-import HomePage from "./components/HomePage";
+import Navbar from "./components/Navbar";
 import Login from "./components/Login";
-import "./App.css";
+import HomePage from "./components/HomePage";
 import JerseyCatalogue from "./components/JerseyCatalogue";
+import AddJersey from "./components/AddJersey";
+import MysteryJersey from "./components/MysteryJersey";
+import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-  <Route path="/" element={<Login />} />
+        <Route path="/" element={<Login />} />
 
-  <Route path="/home" element={
-    <>
-      <Navbar />
-      <HomePage />
-    </>
-  } />
+        <Route path="/home" element={
+          <><Navbar /><HomePage /></>
+        } />
 
-  <Route path="/jerseys" element={
-    <>
-      <Navbar />
-      <JerseyCatalogue />
-    </>
-  } />
-</Routes>
+        <Route path="/jerseys" element={
+          <><Navbar /><JerseyCatalogue /></>
+        } />
+
+        <Route path="/add" element={
+          <><Navbar /><AddJersey /></>
+        } />
+
+        <Route path="/mystery" element={
+          <><Navbar /><MysteryJersey /></>
+        } />
+      </Routes>
     </BrowserRouter>
   );
 }

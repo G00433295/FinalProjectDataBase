@@ -1,42 +1,26 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Login() {
-  const [signup, setSignup] = useState(false);
   const navigate = useNavigate();
 
-  function handleLogin(e) {
+  function login(e) {
     e.preventDefault();
     navigate("/home");
   }
 
   return (
-    <div className="login-page">
-      <h1>GAA Jersey Finder</h1>
+    <div className="login-background">
+      <div className="login-page">
+        <h1>GAA Jersey Finder</h1>
+        <h2>Welcome</h2>
+        <p>Wear Your County Colours</p>
 
-      <h2>{signup ? "Create Account" : "Login"}</h2>
-
-      <form onSubmit={handleLogin}>
-        {signup && (
-          <input type="text" placeholder="Full Name" required />
-        )}
-
-        <input type="email" placeholder="Email Address" required />
-
-        <input type="password" placeholder="Password" required />
-
-        <button type="submit">
-          {signup ? "Sign Up" : "Login"}
-        </button>
-      </form>
-
-      <p>
-        {signup ? "Already have an account?" : "Don't have an account?"}
-      </p>
-
-      <button onClick={() => setSignup(!signup)}>
-        {signup ? "Login" : "Sign Up"}
-      </button>
+        <form onSubmit={login}>
+          <input type="email" placeholder="Email" />
+          <input type="password" placeholder="Password" />
+          <button>Login</button>
+        </form>
+      </div>
     </div>
   );
 }
